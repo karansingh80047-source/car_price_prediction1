@@ -11,13 +11,9 @@
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         /* Full-page gradient animation */
-        body
-      <body>
-
-    
-      {
+        body {
             height: 100vh;
             background: linear-gradient(135deg, #ff7e5f, #feb47b);
             background-size: 400% 400%; /* This makes the gradient scale bigger */
@@ -27,8 +23,34 @@
             align-items: center;
             font-family: Arial, sans-serif;
             color: #fff;
+            position: relative;
         }
-
+        
+        /* Personal info in top left */
+        .personal-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-align: left;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .personal-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .personal-info a {
+            color: #feb47b;
+            text-decoration: none;
+        }
+        
+        .personal-info a:hover {
+            text-decoration: underline;
+        }
+        
         /* Form container with transparency */
         .container {
             background-color: rgba(0, 0, 0, 0.7);
@@ -37,20 +59,22 @@
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
             width: 400px;
             text-align: center;
+            z-index: 10;
         }
-
+        
         h1 {
             margin-bottom: 20px;
             font-size: 2.5rem;
             color: #fff;
         }
-
+        
         label {
             font-size: 1.1rem;
             margin-bottom: 10px;
             display: block;
+            text-align: left;
         }
-
+        
         input, select {
             width: 100%;
             padding: 10px;
@@ -60,17 +84,18 @@
             background-color: rgba(255, 255, 255, 0.1);
             color: #fff;
         }
-
+        
         input[type="submit"] {
             background-color: #ff7e5f;
             border: none;
             cursor: pointer;
+            font-weight: bold;
         }
-
+        
         input[type="submit"]:hover {
             background-color: #feb47b;
         }
-
+        
         /* Footer with personal information */
         .footer {
             position: absolute;
@@ -80,20 +105,20 @@
             text-align: center;
             width: 100%;
         }
-
+        
         .footer p {
             margin: 5px;
         }
-
+        
         .footer a {
             color: #fff;
             text-decoration: none;
         }
-
+        
         .footer a:hover {
             color: #feb47b;
         }
-
+        
         /* Animation for gradient */
         @keyframes gradientMove {
             0% {
@@ -106,41 +131,42 @@
                 background-position: 0% 50%;
             }
         }
-
     </style>
 </head>
 <body>
-    <!-- Form Container -->
+    <!-- Personal information in top left -->
+    <div class="personal-info">
+        <p><strong>Karanveer Singh</strong></p>
+        <p>Contact: <a href="tel:+918847365598">+918847365598</a></p>
+        <p>Email: <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a></p>
+    </div>
+
+    <!-- Form Container (centered) -->
     <div class="container">
         <h1>Car Price Prediction</h1>
         <form action="/predict" method="POST">
             <label for="company">Company ID:</label>
-            <input type="number" id="company" name="company" required><br>
+            <input type="number" id="company" name="company" required>
 
             <label for="year">Year of Manufacture:</label>
-            <input type="number" id="year" name="year" required><br>
+            <input type="number" id="year" name="year" required>
 
             <label for="kms_driven">Kms Driven:</label>
-            <input type="number" id="kms_driven" name="kms_driven" required><br>
+            <input type="number" id="kms_driven" name="kms_driven" required>
 
             <label for="fuel_type">Fuel Type:</label>
             <select id="fuel_type" name="fuel_type" required>
                 <option value="0">Petrol</option>
                 <option value="2">Diesel</option>
-            </select><br>
+            </select>
 
             <input type="submit" value="Predict Price">
         </form>
-    
-
-    <!-- Footer with personal details -->
-    <div class="footer">
-        <p>Created by <strong>Karanveer Singh</strong></p>
-        <p>Contact: <a href="tel:+918847365598">+918847365598</a></p>
-        <p>Email: <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a></p>
     </div>
-    
-   
 
+    <!-- Footer -->
+    <div class="footer">
+        <p>Car Price Predictor Tool</p>
+    </div>
 </body>
 </html>
