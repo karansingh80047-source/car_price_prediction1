@@ -12,10 +12,12 @@
             box-sizing: border-box;
         }
 
-        /* Full page gradient background */
+        /* Full page background video */
         body {
             height: 100vh;
-            background: linear-gradient(135deg, #ff7e5f, #feb47b); /* Colorful gradient background */
+            margin: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('https://source.unsplash.com/1920x1080/?nature,scenery,beautiful') no-repeat center center fixed;
+            background-size: cover;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -23,9 +25,9 @@
             color: #fff;
         }
 
-        /* Form styling */
+        /* Form container with transparency */
         .container {
-            background-color: rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.7);
             padding: 30px;
             border-radius: 10px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
@@ -65,17 +67,33 @@
             background-color: #feb47b;
         }
 
-        /* Footer */
+        /* Footer with personal information */
         .footer {
             position: absolute;
-            bottom: 10px;
+            bottom: 20px;
             font-size: 0.9rem;
             color: #fff;
+            text-align: center;
+            width: 100%;
         }
+
+        .footer p {
+            margin: 5px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #feb47b;
+        }
+
     </style>
 </head>
 <body>
-
+    <!-- Form Container -->
     <div class="container">
         <h1>Car Price Prediction</h1>
         <form action="/predict" method="POST">
@@ -98,8 +116,11 @@
         </form>
     </div>
 
+    <!-- Footer with personal details -->
     <div class="footer">
-        <p>Powered by Your Car Price Predictor</p>
+        <p>Created by <strong>Karanveer Singh</strong></p>
+        <p>Contact: <a href="tel:+918847365598">+1 123 456 7890</a></p>
+        <p>Email: <a href="mailto:karanveerdingh80047@gmail.com">karanveer@example.com</a></p>
     </div>
 
 </body>
