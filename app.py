@@ -40,7 +40,9 @@ def predict():
 
     except Exception as e:
         return jsonify({'error': str(e)})
-
+@app.route('/about')
+def about():
+        return render_template('about.html')
 
 # Main entry point
 if __name__ == '__main__':
