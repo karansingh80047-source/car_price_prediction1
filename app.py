@@ -19,11 +19,19 @@ def index():
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        # Get the input data from the request
-        data = request.get_json()
+        # Get the input data from the form using request.form.get()
+        company = request.form.get('company')
+        year = request.form.get('year')
+        kms_driven = request.form.get('kms_driven')
+        fuel_type = request.form.get('fuel_type')
 
-        # Convert the input into a DataFrame
-        input_data = pd.DataFrame(data)
+        # Convert the input into a DataFrame for the model
+        input_data = pd.DataFrame({
+            'company': [company],
+            'year': [year],
+            'kms_driven': [kms_driven],
+            'fuel_type': [fuel_type]
+        })
 
         # Preprocess the data
         input_data['year'] = pd.to_numeric(input_data['year'], errors='coerce')  # Ensure year is numeric
@@ -40,9 +48,11 @@ def predict():
 
     except Exception as e:
         return jsonify({'error': str(e)})
+
 @app.route('/about')
 def about():
-        return render_template('about.html')
+    return render_template('about.html')
+
 
 # Main entry point
 if __name__ == '__main__':
