@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+            background-color: #e9f7e9;
+            border: 1px solid #28a745;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Car Price Prediction</h1>
+        <form id="predictionForm" method="POST" action="/predict">
+            <label for="company">Company</label>
+            <select id="company" name="company">
+                <option value="14">Company 14</option>
+                <option value="20">Company 20</option>
+                <option value="21">Company 21</option>
+                <option value="28">Company 28</option>
+                <option value="4">Company 4</option>
+                <option value="11">Company 11</option>
+                <option value="33">Company 33</option>
+                <option value="26">Company 26</option>
+            </select>
+
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year" required>
+
+            <label for="kms_driven">Kilometers Driven</label>
+            <input type="number" id="kms_driven" name="kms_driven" required>
+
+            <label for="fuel_type">Fuel Type</label>
+            <select id="fuel_type" name="fuel_type">
+                <option value="0">Petrol</option>
+                <option value="2">Diesel</option>
+            </select>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        <div id="predictionResult" class="result" style="display: none;">
+            <h3>Predicted Price: <span id="predictedPrice"></span></h3>
+        </div>
+    </div>
+
+    <script>
+        // To handle form submission and show prediction without refreshing the page (AJAX)
+        const form = document.getElementById('predictionForm');
+        form.onsubmit = async (event) => {
+            event.preventDefault();  // Prevent form from submitting normally
+
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            const response = await fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            // Display the predicted price
+            if (result.predicted_price) {
+                document.getElementById('predictedPrice').textContent = result.predicted_price;
+                document.getElementById('predictionResult').style.display = 'block';
+            } else {
+                alert('Error: ' + result.error);
+            }
+        };
+    </script>
+
+</body>
+</html>
