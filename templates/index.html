@@ -5,56 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Car Price Prediction</title>
     <style>
+        /* Set background gradient with your name */
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Arial', sans-serif;
             margin: 0;
-            padding: 20px;
-            background-color: #f4f4f9;
+            padding: 0;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            background-size: cover;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
         }
+
+        /* Add Karanveer Singh to the background */
+        .name-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 6rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.1);
+            letter-spacing: 10px;
+            z-index: -1; /* Makes sure it's behind the content */
+        }
+
         .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
             max-width: 500px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
         }
+
         h1 {
             text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
         }
+
         label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #333;
         }
-        input[type="text"], input[type="number"], select {
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 12px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        button {
+
+        input[type="number"], select {
             width: 100%;
             padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: #f4f4f9;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
             background-color: #28a745;
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 5px;
             cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
         }
+
         button:hover {
             background-color: #218838;
         }
+
         .result {
             margin-top: 20px;
             text-align: center;
-            padding: 10px;
+            padding: 15px;
             background-color: #e9f7e9;
             border: 1px solid #28a745;
-            border-radius: 4px;
+            border-radius: 5px;
         }
+
+        /* Make the form inputs more user-friendly */
+        select, input[type="number"] {
+            font-size: 1rem;
+        }
+
     </style>
 </head>
 <body>
+
+    <!-- Name in the background -->
+    <div class="name-overlay">
+        Karanveer Singh
+    </div>
 
     <div class="container">
         <h1>Car Price Prediction</h1>
