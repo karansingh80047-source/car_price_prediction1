@@ -35,6 +35,7 @@
             background-color: rgba(0, 0, 0, 0.6);
             padding: 15px;
             border-radius: 8px;
+            z-index: 10;
         }
         
         .personal-info p {
@@ -163,6 +164,14 @@
             <input type="submit" value="Predict Price">
         </form>
     </div>
+
+    <!-- Display Prediction -->
+    {% if prediction %}
+        <div class="container">
+            <h2>Predicted Price:</h2>
+            <p>{{ prediction }}</p>
+        </div>
+    {% endif %}
 
     <!-- Footer -->
     <div class="footer">
