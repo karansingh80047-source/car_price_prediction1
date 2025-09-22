@@ -12,12 +12,12 @@
             box-sizing: border-box;
         }
 
-        /* Full page background video */
+        /* Full-page gradient animation */
         body {
             height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('https://source.unsplash.com/1920x1080/?nature,scenery,beautiful') no-repeat center center fixed;
-            background-size: cover;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            background-size: 400% 400%; /* This makes the gradient scale bigger */
+            animation: gradientMove 15s ease infinite; /* Animation with 15s duration */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -90,6 +90,19 @@
             color: #feb47b;
         }
 
+        /* Animation for gradient */
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -119,8 +132,8 @@
     <!-- Footer with personal details -->
     <div class="footer">
         <p>Created by <strong>Karanveer Singh</strong></p>
-        <p>Contact: <a href="tel:+918847365598">+1 123 456 7890</a></p>
-        <p>Email: <a href="mailto:karanveerdingh80047@gmail.com">karanveer@example.com</a></p>
+        <p>Contact: <a href="tel:+918847365598">+918847365598</a></p>
+        <p>Email: <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a></p>
     </div>
 
 </body>
