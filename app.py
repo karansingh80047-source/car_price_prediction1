@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 import joblib
 import pandas as pd
 
@@ -7,6 +7,12 @@ app = Flask(__name__)
 
 # Load the trained model
 model_pipeline = joblib.load('car_price_predictor_model.joblib')
+
+
+# Home route to serve the HTML form
+@app.route('/')
+def index():
+    return render_template('index.html')
 
 
 # Endpoint to make predictions
