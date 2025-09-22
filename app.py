@@ -1,30 +1,41 @@
-from flask import Flask, render_template, request
+from flask import Flask, request, jsonify
 import joblib
+import pandas as pd
 
+# Initialize the Flask application
 app = Flask(__name__)
 
 # Load the trained model
-model = joblib.load('/path/to/your/model/car_model.pkl')
+model_pipeline = joblib.load('car_price_predictor_model.joblib')
 
 
-@app.route("/")
-def home():
-    return render_template("index.html")
-
-@app.route("/predict", methods=['POST'])
+# Endpoint to make predictions
+@app.route('/predict', methods=['POST'])
 def predict():
-    if request.method == 'POST':
-        # Get values from form
-        sl = float(request.form['sl'])
-        sw = float(request.form['sw'])
-        pl = float(request.form['pl'])
-        pw = float(request.form['pw'])
+    try:
+        # Get the input data from the request
+        data = request.get_json()
 
-        # Make prediction
-        pred = model.predict([[sl, sw, pl, pw]])
-        result = pred[0]
+        # Convert the input into a DataFrame
+        input_data = pd.DataFrame(data)
 
-        return render_template("index.html", data=result)
+        # Preprocess the data
+        input_data['year'] = pd.to_numeric(input_data['year'], errors='coerce')  # Ensure year is numeric
+        input_data['car_age'] = 2025 - input_data['year']  # Calculate car age
 
+        # Drop 'price' if it's present in the input data
+        X_new = input_data.drop(columns=['price'], errors='ignore')
+
+        # Make the prediction using the model
+        predicted_price = model_pipeline.predict(X_new)
+
+        # Return the prediction as a JSON response
+        return jsonify({'predicted_price': predicted_price[0]})
+
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+
+# Main entry point
 if __name__ == '__main__':
-    app.run(debug=True, host="0.0.0.0")
+    app.run(debug=True)
