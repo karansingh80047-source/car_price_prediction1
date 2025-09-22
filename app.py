@@ -4,7 +4,8 @@ import joblib
 app = Flask(__name__)
 
 # Load the trained model
-model = joblib.load('car_model.pkl')
+model = joblib.load('/path/to/your/model/car_model.pkl')
+
 
 @app.route("/")
 def home():
