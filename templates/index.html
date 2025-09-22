@@ -5,32 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Car Price Prediction</title>
     <style>
-        /* Set background gradient with your name */
+        /* Set a moving gradient background */
+        @keyframes gradientBackground {
+            0% {
+                background: linear-gradient(45deg, #ff6a00, #ee0979);
+            }
+            25% {
+                background: linear-gradient(45deg, #ff00f7, #00d4ff);
+            }
+            50% {
+                background: linear-gradient(45deg, #4c8bf5, #ff5f6d);
+            }
+            75% {
+                background: linear-gradient(45deg, #00d2ff, #ffb3fd);
+            }
+            100% {
+                background: linear-gradient(45deg, #ff6a00, #ee0979);
+            }
+        }
+
+        /* Apply the moving background */
         body {
             font-family: 'Arial', sans-serif;
             margin: 0;
             padding: 0;
-            background: linear-gradient(to right, #00c6ff, #0072ff);
-            background-size: cover;
-            color: white;
             height: 100vh;
+            background: linear-gradient(45deg, #ff6a00, #ee0979);
+            background-size: 400% 400%;
+            animation: gradientBackground 10s ease infinite;
+            color: white;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
         }
 
-        /* Add Karanveer Singh to the background */
+        /* Name at the top-left corner */
         .name-overlay {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 6rem;
+            top: 20px;
+            left: 20px;
+            font-size: 1.5rem;
             font-weight: bold;
-            color: rgba(255, 255, 255, 0.1);
-            letter-spacing: 10px;
-            z-index: -1; /* Makes sure it's behind the content */
+            color: rgba(255, 255, 255, 0.8);
+            z-index: 10;
         }
 
         .container {
@@ -101,7 +119,7 @@
 </head>
 <body>
 
-    <!-- Name in the background -->
+    <!-- Name in the upper-left corner -->
     <div class="name-overlay">
         Karanveer Singh
     </div>
