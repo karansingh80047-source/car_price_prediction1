@@ -43,11 +43,8 @@ def predict():
         # Make the prediction using the model
         predicted_price = model_pipeline.predict(X_new)
 
-        # Return the prediction as a JSON response
-        return jsonify({'predicted_price': predicted_price[0]})
-
-    except Exception as e:
-        return jsonify({'error': str(e)})
+        
+        return render_template("index.html", prediction = predicted_price)
 
 @app.route('/about')
 def about():
