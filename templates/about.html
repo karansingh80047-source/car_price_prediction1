@@ -3,32 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Car Price Prediction Project</title>
+    <title>About - Car Price Prediction</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
         body {
             background: linear-gradient(135deg, #ff7e5f, #feb47b);
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #fff;
             min-height: 100vh;
             position: relative;
-        }
-
-        .content-wrapper {
-            padding: 80px 20px 50px;
-            max-width: 900px;
-            margin: 0 auto;
+            padding: 0;
+            margin: 0;
         }
 
         .personal-info {
             position: absolute;
             top: 20px;
             left: 20px;
-            background-color: rgba(0, 0, 0, 0.6);
-            padding: 20px;
-            border-radius: 8px;
-            z-index: 10;
-            max-width: 300px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            max-width: 280px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
         }
 
         .personal-info a {
@@ -36,101 +33,84 @@
             text-decoration: none;
         }
 
-        .project-section {
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 30px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        .content-box {
+            max-width: 700px;
+            margin: 100px auto 50px;
+            background: rgba(0,0,0,0.75);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            text-align: center;
         }
 
-        .btn-primary {
-            background-color: #ff7e5f;
-            border: none;
-            margin-top: 15px;
-        }
-
-        .btn-primary:hover {
-            background-color: #feb47b;
-        }
-
-        .btn-secondary {
-            background-color: #555;
-            border: none;
-            margin-top: 15px;
-        }
-
-        h2, h3, h4 {
+        h1 {
             color: #fff;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            font-weight: 600;
         }
 
-        p, li {
-            margin-bottom: 15px;
-            line-height: 1.6;
+        p {
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .colab-link {
+            display: inline-block;
+            background: #ff7e5f;
+            color: white !important;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            margin: 15px 0;
+        }
+
+        .colab-link:hover {
+            background: #feb47b;
+            transform: translateY(-2px);
         }
 
         .footer {
             position: absolute;
-            bottom: 20px;
-            text-align: center;
+            bottom: 15px;
             width: 100%;
-            font-size: 0.9rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        @media (max-width: 768px) {
+            .content-box {
+                margin: 80px 20px 40px;
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
-
-    <!-- Personal information in top left -->
-    <div class="personal-info">
-        <p><strong>Karanveer Singh</strong></p>
-        <p>Contact: <a href="tel:+918847365598">+91 88473 65598</a></p>
-        <p>Email: <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a></p>
-    </div>
-
-    <!-- Content Wrapper -->
-    <div class="content-wrapper">
-        <div class="project-section">
-            <h2>About Car Price Prediction Project</h2>
-
-            <div class="project-description">
-                <p>This project uses machine learning to predict used car prices based on various features like company, year of manufacture, kilometers driven, and fuel type. The model has been trained on a comprehensive dataset of used car listings to provide accurate price estimates.</p>
-                <p>The prediction is based on a regression model that analyzes historical car sales data to determine how different factors influence a vehicle's market value.</p>
-                <p><a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
-                      target="_blank" style="color: #feb47b; text-decoration: underline;">About Project and File — Click here to view the Google Colab Notebook</a></p>
-            </div>
-
-            <h3>Project Features</h3>
-            <ul>
-                <li>Predicts car prices based on key attributes</li>
-                <li>Supports multiple car manufacturers</li>
-                <li>Considers vehicle age and mileage for accurate pricing</li>
-                <li>Differentiates between fuel types (Petrol/Diesel)</li>
-                <li>Provides instant price estimates for used cars</li>
-            </ul>
-
-            <h3>Training File & Model Development</h3>
-            <p>The machine learning model was trained using a comprehensive dataset containing thousands of used car listings with their specifications and sale prices. The training file includes features such as:</p>
-            <ul>
-                <li>Car company/manufacturer</li>
-                <li>Year of manufacture</li>
-                <li>Kilometers driven</li>
-                <li>Fuel type</li>
-                <li>Selling price (target variable)</li>
-            </ul>
-
-            <h4>Notebook Access</h4>
+    <!-- Main Content -->
+    <div class="content-box">
+        <h1>Car Price Prediction using ML</h1>
+        <p>
+            This project predicts the resale value of used cars using a machine learning regression model.
+            Trained on real-world data including brand, year, mileage, and fuel type — it delivers fast, accurate estimates.
+        </p>
+        <p>
             <a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
-               class="btn btn-primary" target="_blank">Open Google Colab Notebook</a>
-
-            <br><br>
-            <a href="/" class="btn btn-secondary">Back to Home</a>
-        </div>
+               class="colab-link" target="_blank">
+               📘 View Project Notebook on Google Colab
+            </a>
+        </p>
+        <a href="/" class="btn btn-secondary text-white" style="background: #555; border: none; padding: 8px 25px; border-radius: 20px;">
+            ← Back to Home
+        </a>
     </div>
 
     <!-- Footer -->
     <div class="footer">
-        <p>Car Price Prediction Tool &copy; 2023 | Created by Karanveer Singh</p>
+        © 2023 Car Price Predictor | Built by Karanveer Singh
     </div>
 
 </body>
