@@ -1,31 +1,36 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, render_template
 import joblib
 import pandas as pd
 
-# Initialize the Flask application
 app = Flask(__name__)
 
-# Load the trained model
+# Load the trained model pipeline
 model_pipeline = joblib.load('car_price_predictor_model.joblib')
 
-
-# Home route to serve the HTML form
 @app.route('/')
 def index():
     return render_template('index.html')
 
-
-# Endpoint to make predictions
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        # Get the input data from the form using request.form.get()
+        # Get form data
         company = request.form.get('company')
         year = request.form.get('year')
         kms_driven = request.form.get('kms_driven')
         fuel_type = request.form.get('fuel_type')
 
-        # Convert the input into a DataFrame for the model
+        # Validate inputs
+        if not all([company, year, kms_driven, fuel_type]):
+            return render_template('index.html', prediction="Please fill all fields.")
+
+        # Create input DataFrame
+        year = pd.to_numeric(year, errors='coerce')
+        kms_driven = pd.to_numeric(kms_driven, errors='coerce')
+
+        if pd.isna(year) or pd.isna(kms_driven):
+            return render_template('index.html', prediction="Invalid year or kms driven.")
+
         input_data = pd.DataFrame({
             'company': [company],
             'year': [year],
@@ -33,24 +38,22 @@ def predict():
             'fuel_type': [fuel_type]
         })
 
-        # Preprocess the data
-        input_data['year'] = pd.to_numeric(input_data['year'], errors='coerce')  # Ensure year is numeric
-        input_data['car_age'] = 2025 - input_data['year']  # Calculate car age
+        # Feature engineering (if model expects car_age instead of year)
+        input_data['car_age'] = 2025 - input_data['year']
+        input_data = input_data.drop(columns=['year'])
 
-        # Drop 'price' if it's present in the input data
-        X_new = input_data.drop(columns=['price'], errors='ignore')
+        # Predict
+        predicted_price = model_pipeline.predict(input_data)[0]
 
-        # Make the prediction using the model
-        predicted_price = model_pipeline.predict(X_new)
+        return render_template('index.html', prediction=f"Estimated Price: ₹{round(predicted_price, 2)}")
 
-        
-        return render_template("index.html", prediction = predicted_price)
+    except Exception as e:
+        # Optional: log the error using logging module
+        return render_template('index.html', prediction=f"Error: {str(e)}")
 
 @app.route('/about')
 def about():
     return render_template('about.html')
 
-
-# Main entry point
 if __name__ == '__main__':
     app.run(debug=True)
