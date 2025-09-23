@@ -3,646 +3,579 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Car Price Predictor Pro</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Car Price Predictor - AI ML Solution</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         
+        /* Reset & Base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         
-        :root {
-            --primary: #6366f1;
-            --secondary: #8b5cf6;
-            --accent: #ec4899;
-            --dark: #0f172a;
-            --light: #f8fafc;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
-            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-        
         body {
+            height: 100vh;
             font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 20s ease infinite;
+            color: #fff;
             position: relative;
-            overflow-x: hidden;
+            overflow: hidden;
+            background: #0a0a0a;
         }
         
-        /* Floating particles background */
-        .particles {
+        /* Animated Background */
+        .bg-animation {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
             z-index: 1;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
         }
         
-        .particle {
+        .bg-animation::before {
+            content: '';
             position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 20s infinite linear;
-        }
-        
-        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
-        .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
-        .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
-        .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
-        .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
-        .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }
-        .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }
-        .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }
-        .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }
-        
-        /* Main container */
-        .app-container {
-            display: flex;
-            min-height: 100vh;
-            position: relative;
-            z-index: 10;
-        }
-        
-        /* Personal info sidebar */
-        .sidebar {
-            position: fixed;
             top: 0;
             left: 0;
-            width: 320px;
-            height: 100vh;
-            background: rgba(15, 23, 42, 0.9);
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: sparkle 10s linear infinite;
+        }
+        
+        /* Personal Info Card */
+        .personal-card {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(20px);
-            border-right: 1px solid var(--glass-border);
-            padding: 40px 30px;
-            z-index: 100;
-            transform: translateX(-100%);
-            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 320px;
+            z-index: 10;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
-        .sidebar.open {
-            transform: translateX(0);
+        .personal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
         
-        .sidebar-toggle {
-            position: fixed;
-            top: 30px;
-            left: 30px;
-            background: var(--glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 15px;
+        .profile-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 101;
-            transition: all 0.3s ease;
-            font-size: 1.2rem;
-        }
-        
-        .sidebar-toggle:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-        
-        .profile-section {
-            text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 20px;
         }
         
         .profile-avatar {
-            width: 80px;
-            height: 80px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, #667eea, #764ba2);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 2rem;
-            color: white;
-            box-shadow: var(--shadow);
+            font-size: 20px;
+            font-weight: 700;
+            margin-right: 15px;
+            color: #fff;
         }
         
         .profile-name {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            margin-bottom: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
         }
         
         .profile-title {
-            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            opacity: 0.8;
             font-weight: 400;
         }
         
         .contact-info {
-            background: var(--glass);
-            border-radius: 20px;
-            padding: 25px;
-            border: 1px solid var(--glass-border);
-            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
         
         .contact-item {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
-            color: rgba(255, 255, 255, 0.9);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            padding: 8px;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
+            transition: all 0.3s ease;
         }
         
         .contact-item:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.2);
             transform: translateX(5px);
         }
         
-        .contact-item i {
-            width: 20px;
-            margin-right: 15px;
-            color: var(--accent);
+        .contact-icon {
+            margin-right: 10px;
+            font-size: 1.1rem;
         }
         
-        .project-link {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 15px 20px;
-            border-radius: 15px;
+        .contact-item a {
+            color: #fff;
             text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-weight: 500;
+        }
+        
+        .colab-link {
+            margin-top: 15px;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .colab-link:hover {
+            transform: scale(1.02);
+        }
+        
+        .colab-link a {
+            color: #000;
+            text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            font-size: 0.9rem;
         }
         
-        .project-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        /* Main Container */
+        .main-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 90%;
+            max-width: 480px;
         }
         
-        /* Main content */
-        .main-content {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 40px 20px;
-            margin-left: 0;
-            transition: margin-left 0.3s ease;
-        }
-        
-        /* Prediction form */
-        .prediction-container {
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 30px;
-            padding: 50px 40px;
-            box-shadow: var(--shadow);
-            width: 100%;
-            max-width: 500px;
+        .prediction-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
             position: relative;
             overflow: hidden;
         }
         
-        .prediction-container::before {
+        .prediction-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            animation: shimmer 2s infinite;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderGlow 3s ease infinite;
         }
         
-        .form-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-        
-        .form-title {
+        .card-title {
             font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff, #e2e8f0);
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff, #f0f0f0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 10px;
         }
         
-        .form-subtitle {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 1.1rem;
+        .card-subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 35px;
             font-weight: 400;
         }
         
+        /* Form Styling */
         .form-group {
-            position: relative;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+            text-align: left;
         }
         
         .form-label {
             display: block;
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
-            margin-bottom: 8px;
             font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #fff;
+            opacity: 0.9;
         }
         
         .form-input, .form-select {
             width: 100%;
-            padding: 18px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 15px;
-            color: white;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
         }
         
         .form-input:focus, .form-select:focus {
             outline: none;
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
         }
         
         .form-input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
+            color: rgba(255, 255, 255, 0.6);
         }
         
+        .form-select option {
+            background: #333;
+            color: #fff;
+        }
+        
+        /* Submit Button */
         .submit-btn {
             width: 100%;
-            padding: 20px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 18px;
             border: none;
             border-radius: 15px;
-            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
             font-size: 1.1rem;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
             position: relative;
             overflow: hidden;
+            margin-top: 15px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
         }
         
         .submit-btn::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: width 0.6s ease, height 0.6s ease;
+            transform: translate(-50%, -50%);
+            z-index: 0;
         }
         
-        .submit-btn:hover::before {
-            left: 100%;
+        .submit-btn:active::before {
+            width: 300px;
+            height: 300px;
         }
         
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        .submit-btn span {
+            position: relative;
+            z-index: 1;
         }
         
-        .submit-btn:active {
-            transform: translateY(-1px);
-        }
-        
-        /* Prediction result */
-        .result-container {
+        /* Prediction Result */
+        .prediction-result {
             margin-top: 30px;
             padding: 25px;
-            background: rgba(34, 197, 94, 0.1);
-            border: 2px solid rgba(34, 197, 94, 0.3);
-            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(139, 195, 74, 0.2));
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 15px;
             text-align: center;
-            backdrop-filter: blur(10px);
-            animation: slideUp 0.5s ease;
         }
         
-        .result-title {
-            color: #22c55e;
-            font-size: 1.2rem;
-            font-weight: 600;
+        .prediction-result h3 {
+            font-size: 1.3rem;
             margin-bottom: 10px;
+            color: #4caf50;
         }
         
-        .result-price {
+        .prediction-result .price {
             font-size: 2rem;
-            font-weight: 800;
-            color: white;
+            font-weight: 700;
+            color: #fff;
         }
         
         /* Footer */
         .footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 20px;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            opacity: 0.7;
             text-align: center;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
-            backdrop-filter: blur(10px);
-            background: rgba(0, 0, 0, 0.1);
-            z-index: 10;
         }
         
         /* Animations */
         @keyframes gradientShift {
             0%, 100% { background-position: 0% 50%; }
-            25% { background-position: 100% 50%; }
-            50% { background-position: 100% 100%; }
-            75% { background-position: 0% 100%; }
+            50% { background-position: 100% 50%; }
         }
         
         @keyframes float {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
         }
         
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
         
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes borderGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
         }
         
-        /* Responsive design */
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .sidebar {
-                width: 280px;
+            .personal-card {
+                top: 15px;
+                left: 15px;
+                right: 15px;
+                max-width: none;
+                padding: 20px;
             }
             
-            .prediction-container {
-                margin: 20px;
-                padding: 30px 25px;
+            .main-container {
+                width: 95%;
+                top: 55%;
             }
             
-            .form-title {
+            .prediction-card {
+                padding: 30px 20px;
+            }
+            
+            .card-title {
                 font-size: 2rem;
             }
             
-            .sidebar-toggle {
-                top: 20px;
-                left: 20px;
-                width: 45px;
-                height: 45px;
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 10px;
             }
         }
         
         @media (max-width: 480px) {
-            .prediction-container {
-                padding: 25px 20px;
+            .card-title {
+                font-size: 1.8rem;
             }
             
-            .form-title {
-                font-size: 1.8rem;
+            .form-input, .form-select {
+                padding: 12px 15px;
+            }
+            
+            .submit-btn {
+                padding: 15px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Floating particles -->
-    <div class="particles">
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-        <div class="particle"></div>
-    </div>
-
-    <!-- Sidebar toggle -->
-    <div class="sidebar-toggle" onclick="toggleSidebar()">
-        <i class="fas fa-bars"></i>
-    </div>
-
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <div class="profile-section">
-            <div class="profile-avatar">
-                <i class="fas fa-user"></i>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Personal Information Card -->
+    <div class="personal-card">
+        <div class="profile-header">
+            <div class="profile-avatar">KS</div>
+            <div>
+                <div class="profile-name">Karnveer Singh</div>
+                <div class="profile-title">AI/ML Developer</div>
             </div>
-            <div class="profile-name">Karanveer Singh</div>
-            <div class="profile-title">AI/ML Developer</div>
         </div>
         
         <div class="contact-info">
-            <a href="tel:+918847365598" class="contact-item">
-                <i class="fas fa-phone"></i>
-                <span>+91-8847365598</span>
-            </a>
-            <a href="mailto:karansingh80047@gmail.com" class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <span>karansingh80047@gmail.com</span>
-            </a>
-        </div>
-        
-        <a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
-           target="_blank" class="project-link">
-            <i class="fab fa-google" style="margin-right: 10px;"></i>
-            View Training Notebook
-        </a>
-    </div>
-
-    <!-- Main content -->
-    <div class="app-container">
-        <div class="main-content">
-            <div class="prediction-container">
-                <div class="form-header">
-                    <h1 class="form-title">🚗 CarPredict Pro</h1>
-                    <p class="form-subtitle">AI-Powered Vehicle Valuation</p>
-                </div>
-                
-                <form action="/predict" method="POST">
-                    <div class="form-group">
-                        <label class="form-label" for="company">
-                            <i class="fas fa-building" style="margin-right: 8px;"></i>
-                            Company ID
-                        </label>
-                        <input type="number" id="company" name="company" class="form-input" 
-                               placeholder="Enter company identifier" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="year">
-                            <i class="fas fa-calendar" style="margin-right: 8px;"></i>
-                            Manufacturing Year
-                        </label>
-                        <input type="number" id="year" name="year" class="form-input" 
-                               placeholder="e.g., 2020" min="1990" max="2024" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="kms_driven">
-                            <i class="fas fa-tachometer-alt" style="margin-right: 8px;"></i>
-                            Kilometers Driven
-                        </label>
-                        <input type="number" id="kms_driven" name="kms_driven" class="form-input" 
-                               placeholder="Total distance traveled" min="0" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="fuel_type">
-                            <i class="fas fa-gas-pump" style="margin-right: 8px;"></i>
-                            Fuel Type
-                        </label>
-                        <select id="fuel_type" name="fuel_type" class="form-select" required>
-                            <option value="">Select fuel type</option>
-                            <option value="0">⛽ Petrol</option>
-                            <option value="2">🛢️ Diesel</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="submit-btn">
-                        <i class="fas fa-magic" style="margin-right: 10px;"></i>
-                        Predict Price
-                    </button>
-                </form>
-
-                <!-- Prediction result (shown when available) -->
-                {% if prediction %}
-                <div class="result-container">
-                    <div class="result-title">
-                        <i class="fas fa-chart-line" style="margin-right: 8px;"></i>
-                        Predicted Market Value
-                    </div>
-                    <div class="result-price">{{ prediction }}</div>
-                </div>
-                {% endif %}
+            <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <a href="tel:+918847365598">+91 8847365598</a>
+            </div>
+            
+            <div class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a>
+            </div>
+            
+            <div class="contact-item">
+                <span class="contact-icon">🎓</span>
+                <span>AI/ML Training Specialist</span>
             </div>
         </div>
+        
+        <div class="colab-link">
+            <a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
+               target="_blank">
+               🚀 View Training Notebook & Project Details
+            </a>
+        </div>
     </div>
-
+    
+    <!-- Main Prediction Interface -->
+    <div class="main-container">
+        <div class="prediction-card">
+            <h1 class="card-title">🚗 Car Price AI</h1>
+            <p class="card-subtitle">Intelligent price prediction using advanced machine learning</p>
+            
+            <form action="/predict" method="POST">
+                <div class="form-group">
+                    <label for="company" class="form-label">🏢 Company ID</label>
+                    <input type="number" id="company" name="company" class="form-input" 
+                           placeholder="Enter company identifier" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year" class="form-label">📅 Year of Manufacture</label>
+                    <input type="number" id="year" name="year" class="form-input" 
+                           placeholder="e.g., 2018" min="1990" max="2024" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="kms_driven" class="form-label">🛣️ Kilometers Driven</label>
+                    <input type="number" id="kms_driven" name="kms_driven" class="form-input" 
+                           placeholder="e.g., 45000" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
+                    <select id="fuel_type" name="fuel_type" class="form-select" required>
+                        <option value="">Select fuel type</option>
+                        <option value="0">🟢 Petrol</option>
+                        <option value="2">🔵 Diesel</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <span>🎯 Predict Car Price</span>
+                </button>
+            </form>
+            
+            <!-- Prediction Result Display -->
+            {% if prediction %}
+            <div class="prediction-result">
+                <h3>💰 Predicted Market Value</h3>
+                <div class="price">{{ prediction }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
     <!-- Footer -->
     <div class="footer">
-        <p>✨ Built with AI & Machine Learning | © 2024 Karanveer Singh | CarPredict Pro</p>
+        <p>🚗 AI Car Price Predictor © 2024 | Crafted with ❤️ by Karnveer Singh</p>
     </div>
-
+    
     <script>
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            sidebar.classList.toggle('open');
-        }
-
-        // Close sidebar when clicking outside
-        document.addEventListener('click', function(event) {
-            const sidebar = document.getElementById('sidebar');
-            const toggle = document.querySelector('.sidebar-toggle');
-            
-            if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
-                sidebar.classList.remove('open');
-            }
-        });
-
-        // Form validation and enhancement
+        // Add smooth interactions
         document.addEventListener('DOMContentLoaded', function() {
-            const form = document.querySelector('form');
+            // Form validation with visual feedback
             const inputs = document.querySelectorAll('.form-input, .form-select');
             
-            // Add floating label effect
             inputs.forEach(input => {
                 input.addEventListener('focus', function() {
-                    this.parentElement.classList.add('focused');
+                    this.parentElement.style.transform = 'translateY(-2px)';
                 });
                 
                 input.addEventListener('blur', function() {
-                    if (this.value === '') {
-                        this.parentElement.classList.remove('focused');
-                    }
+                    this.parentElement.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Enhanced submit button interaction
+            const submitBtn = document.querySelector('.submit-btn');
+            if (submitBtn) {
+                submitBtn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
                 });
                 
-                // Check if already has value on page load
-                if (input.value !== '') {
-                    input.parentElement.classList.add('focused');
-                }
-            });
-
-            // Add smooth submission effect
-            form.addEventListener('submit', function(e) {
-                const submitBtn = document.querySelector('.submit-btn');
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 10px;"></i>Processing...';
-                submitBtn.disabled = true;
-            });
-        });
-
-        // Add some interactive particles on click
-        document.addEventListener('click', function(e) {
-            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'BUTTON') {
-                createClickParticle(e.clientX, e.clientY);
+                submitBtn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
             }
         });
-
-        function createClickParticle(x, y) {
+        
+        // Dynamic background particles
+        function createParticle() {
             const particle = document.createElement('div');
-            particle.style.position = 'fixed';
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
-            particle.style.width = '6px';
-            particle.style.height = '6px';
-            particle.style.background = 'rgba(255, 255, 255, 0.8)';
-            particle.style.borderRadius = '50%';
-            particle.style.pointerEvents = 'none';
-            particle.style.zIndex = '1000';
-            particle.style.animation = 'clickParticle 0.6s ease-out forwards';
+            particle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: rgba(255,255,255,0.6);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 2;
+                animation: particleFloat 15s linear infinite;
+            `;
+            
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDelay = Math.random() * 15 + 's';
             
             document.body.appendChild(particle);
             
             setTimeout(() => {
-                particle.remove();
-            }, 600);
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 15000);
         }
-
-        // Add CSS for click particle animation
+        
+        // Add particle animation styles
         const style = document.createElement('style');
         style.textContent = `
-            @keyframes clickParticle {
-                0% {
-                    opacity: 1;
-                    transform: scale(0) translate(0, 0);
-                }
-                100% {
-                    opacity: 0;
-                    transform: scale(3) translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px);
-                }
+            @keyframes particleFloat {
+                0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
             }
         `;
         document.head.appendChild(style);
+        
+        // Create particles periodically
+        setInterval(createParticle, 3000);
     </script>
 </body>
 </html>
