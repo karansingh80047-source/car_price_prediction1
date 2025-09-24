@@ -2539,7 +2539,8 @@
             resultDiv.className = 'prediction-result';
             resultDiv.innerHTML = `
                 <h3>💰 Predicted Market Value</h3>
-                <div class="price">₹${price.toLocaleString('en-IN')}</div>
+                <div class="price">\u20B9${price.toLocaleString('en-IN')}</div>
+
             `;
             
             document.querySelector('.prediction-card form').appendChild(resultDiv);
