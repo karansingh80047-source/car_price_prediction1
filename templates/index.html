@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,10 +21,10 @@
             color: #fff;
             position: relative;
             overflow: hidden;
-            background: #0a0a0a;
+            background: #000000; /* Solid black base for a sleek, dark theme */
         }
         
-        /* Animated Video Background */
+        /* Animated Video Background - Now in black/dark theme */
         .video-background {
             position: fixed;
             top: 0;
@@ -31,11 +32,11 @@
             width: 100%;
             height: 100%;
             z-index: 1;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0d0d0d 100%); /* Black to dark gray gradient for a "relatable to black" night-time road vibe */
             overflow: hidden;
         }
         
-        /* Road Animation */
+        /* Road Animation - Enhanced dark theme */
         .road {
             position: absolute;
             bottom: 0;
@@ -43,10 +44,10 @@
             right: 0;
             height: 150px;
             background: linear-gradient(to bottom, 
-                rgba(50, 50, 50, 0.8) 0%, 
-                rgba(30, 30, 30, 0.9) 50%, 
-                rgba(20, 20, 20, 1) 100%);
-            border-top: 3px solid rgba(255, 255, 255, 0.3);
+                rgba(20, 20, 20, 0.9) 0%, 
+                rgba(10, 10, 10, 1) 50%, 
+                rgba(0, 0, 0, 1) 100%); /* Deeper blacks for road */
+            border-top: 3px solid rgba(255, 255, 255, 0.1); /* Subtler white line */
         }
         
         .road::before {
@@ -60,13 +61,13 @@
                 to right,
                 transparent 0px,
                 transparent 30px,
-                rgba(255, 255, 255, 0.8) 30px,
-                rgba(255, 255, 255, 0.8) 60px
+                rgba(255, 255, 255, 0.4) 30px, /* Dimmer road lines for dark theme */
+                rgba(255, 255, 255, 0.4) 60px
             );
             animation: roadLines 2s linear infinite;
         }
         
-        /* Animated Cars */
+        /* Animated Cars - Kept colorful but with darker shadows for black theme cohesion */
         .car {
             position: absolute;
             bottom: 50px;
@@ -74,7 +75,7 @@
             height: 40px;
             background: linear-gradient(135deg, #ff6b6b, #ee5a24);
             border-radius: 20px 20px 8px 8px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); /* Darker shadows to blend with black bg */
             animation: carMove 8s linear infinite;
         }
         
@@ -100,8 +101,8 @@
             border-radius: 50%;
             background: #333;
             box-shadow: 52px 0 0 #333, 
-                        4px 2px 6px rgba(0, 0, 0, 0.3), 
-                        48px 2px 6px rgba(0, 0, 0, 0.3);
+                        4px 2px 6px rgba(0, 0, 0, 0.5), /* Darker tire shadows */
+                        48px 2px 6px rgba(0, 0, 0, 0.5);
         }
         
         .car:nth-child(2) {
@@ -134,7 +135,7 @@
             height: 45px;
         }
         
-        /* City Skyline */
+        /* City Skyline - Darker for black theme */
         .skyline {
             position: absolute;
             bottom: 150px;
@@ -142,17 +143,17 @@
             right: 0;
             height: 200px;
             background: linear-gradient(to top,
-                rgba(30, 30, 30, 0.8) 0%,
-                rgba(50, 50, 80, 0.6) 30%,
-                rgba(100, 100, 150, 0.4) 60%,
+                rgba(10, 10, 10, 0.9) 0%, /* Darker base */
+                rgba(20, 20, 20, 0.8) 30%,
+                rgba(30, 30, 30, 0.6) 60%,
                 transparent 100%);
         }
         
         .building {
             position: absolute;
             bottom: 0;
-            background: rgba(40, 40, 60, 0.8);
-            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 10, 10, 0.9); /* Near-black buildings */
+            border-top: 2px solid rgba(255, 255, 255, 0.05); /* Very subtle border */
         }
         
         .building:nth-child(1) { left: 5%; width: 60px; height: 120px; }
@@ -172,15 +173,15 @@
             height: 4px;
             background: repeating-linear-gradient(
                 to right,
-                rgba(255, 255, 0, 0.6) 0px,
-                rgba(255, 255, 0, 0.6) 6px,
+                rgba(255, 255, 0, 0.3) 0px, /* Dimmer lights for night/black theme */
+                rgba(255, 255, 0, 0.3) 6px,
                 transparent 6px,
                 transparent 12px
             );
             animation: buildingLights 3s ease-in-out infinite alternate;
         }
         
-        /* Gradient Overlay */
+        /* Gradient Overlay - Adjusted to black tones */
         .gradient-overlay {
             position: absolute;
             top: 0;
@@ -188,31 +189,31 @@
             right: 0;
             bottom: 0;
             background: radial-gradient(circle at center,
-                rgba(102, 126, 234, 0.1) 0%,
-                rgba(118, 75, 162, 0.2) 50%,
-                rgba(0, 0, 0, 0.4) 100%);
+                rgba(0, 0, 0, 0.2) 0%, /* Subtle black fade */
+                rgba(10, 10, 10, 0.4) 50%,
+                rgba(0, 0, 0, 0.8) 100%); /* Deeper black at edges */
             animation: pulseGradient 8s ease-in-out infinite;
         }
         
-        /* Personal Info Card */
+        /* Personal Info Card - Adjusted for darker transparency */
         .personal-card {
             position: absolute;
             top: 25px;
             left: 25px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4); /* Darker semi-transparent black */
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtler border */
             border-radius: 20px;
             padding: 25px;
             max-width: 320px;
             z-index: 10;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); /* Stronger black shadow */
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
         .personal-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
         
         .profile-header {
@@ -225,7 +226,7 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #1a1a1a, #333333); /* Darker avatar for black theme */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -258,13 +259,13 @@
             align-items: center;
             font-size: 0.9rem;
             padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.5); /* Darker contact items */
             border-radius: 10px;
             transition: all 0.3s ease;
         }
         
         .contact-item:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.7);
             transform: translateX(5px);
         }
         
@@ -282,7 +283,7 @@
         .colab-link {
             margin-top: 15px;
             padding: 12px;
-            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            background: linear-gradient(135deg, #1a1a1a, #333333); /* Darker link background */
             border-radius: 12px;
             text-align: center;
             transition: transform 0.3s ease;
@@ -293,7 +294,7 @@
         }
         
         .colab-link a {
-            color: #000;
+            color: #fff; /* White text for contrast on dark bg */
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
@@ -311,12 +312,12 @@
         }
         
         .prediction-card {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.4); /* Darker card for black theme */
             backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 25px;
             padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -329,7 +330,7 @@
             left: -2px;
             right: -2px;
             bottom: -2px;
-            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background: linear-gradient(45deg, #1a1a1a, #333333, #000000, #111111); /* Black-themed border glow */
             border-radius: 25px;
             z-index: -1;
             animation: borderGlow 3s ease infinite;
@@ -352,7 +353,7 @@
             font-weight: 400;
         }
         
-        /* Form Styling */
+        /* Form Styling - Adjusted for dark theme */
         .form-group {
             margin-bottom: 25px;
             text-align: left;
@@ -370,9 +371,9 @@
         .form-input, .form-select {
             width: 100%;
             padding: 15px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Subtler border */
             border-radius: 15px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.5); /* Darker input bg */
             backdrop-filter: blur(10px);
             color: #fff;
             font-size: 1rem;
@@ -382,27 +383,27 @@
         
         .form-input:focus, .form-select:focus {
             outline: none;
-            border-color: #667eea;
-            background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            border-color: #333333; /* Darker focus color */
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3); /* Subtle shadow */
         }
         
         .form-input::placeholder {
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255, 255, 255, 0.4); /* Dimmer placeholder */
         }
         
         .form-select option {
-            background: #333;
+            background: #000000; /* Black options */
             color: #fff;
         }
         
-        /* Submit Button */
+        /* Submit Button - Darker gradient */
         .submit-btn {
             width: 100%;
             padding: 18px;
             border: none;
             border-radius: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%); /* Black-themed button */
             color: #fff;
             font-size: 1.1rem;
             font-weight: 600;
@@ -415,7 +416,7 @@
         
         .submit-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
         }
         
         .submit-btn:active {
@@ -430,7 +431,7 @@
             width: 0;
             height: 0;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1); /* Subtler ripple */
             transition: width 0.6s ease, height 0.6s ease;
             transform: translate(-50%, -50%);
             z-index: 0;
@@ -446,12 +447,12 @@
             z-index: 1;
         }
         
-        /* Prediction Result */
+        /* Prediction Result - Darker green for contrast on black */
         .prediction-result {
             margin-top: 30px;
             padding: 25px;
-            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(139, 195, 74, 0.2));
-            border: 1px solid rgba(76, 175, 80, 0.3);
+            background: linear-gradient(135deg, rgba(0, 50, 0, 0.3), rgba(0, 30, 0, 0.3)); /* Darker success bg */
+            border: 1px solid rgba(0, 100, 0, 0.2);
             border-radius: 15px;
             text-align: center;
         }
@@ -499,293 +500,4 @@
         @keyframes pulseGradient {
             0%, 100% { opacity: 0.8; }
             50% { opacity: 0.4; }
-        }
-        
-        @keyframes borderGlow {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .personal-card {
-                top: 15px;
-                left: 15px;
-                right: 15px;
-                max-width: none;
-                padding: 20px;
-            }
-            
-            .main-container {
-                width: 95%;
-                top: 55%;
-            }
-            
-            .prediction-card {
-                padding: 30px 20px;
-            }
-            
-            .card-title {
-                font-size: 2rem;
-            }
-            
-            .profile-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .profile-avatar {
-                margin-right: 0;
-                margin-bottom: 10px;
-            }
-            
-            .car {
-                width: 60px;
-                height: 30px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .card-title {
-                font-size: 1.8rem;
-            }
-            
-            .form-input, .form-select {
-                padding: 12px 15px;
-            }
-            
-            .submit-btn {
-                padding: 15px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Animated Video Background -->
-    <div class="video-background">
-        <!-- City Skyline -->
-        <div class="skyline">
-            <div class="building"></div>
-            <div class="building"></div>
-            <div class="building"></div>
-            <div class="building"></div>
-            <div class="building"></div>
-            <div class="building"></div>
-        </div>
-        
-        <!-- Moving Cars -->
-        <div class="car"></div>
-        <div class="car"></div>
-        <div class="car"></div>
-        <div class="car"></div>
-        <div class="car"></div>
-        
-        <!-- Road -->
-        <div class="road"></div>
-        
-        <!-- Gradient Overlay -->
-        <div class="gradient-overlay"></div>
-    </div>
-    
-    <!-- Personal Information Card -->
-    <div class="personal-card">
-        <div class="profile-header">
-            <div class="profile-avatar">KS</div>
-            <div>
-                <div class="profile-name">Karanveer Singh</div>
-                <div class="profile-title">AI/ML Developer</div>
-            </div>
-        </div>
-        
-        <div class="contact-info">
-            <div class="contact-item">
-                <span class="contact-icon">📞</span>
-                <a href="tel:+918847365598">+91 8847365598</a>
-            </div>
-            
-            <div class="contact-item">
-                <span class="contact-icon">✉️</span>
-                <a href="mailto:karansingh80047@gmail.com">karansingh80047@gmail.com</a>
-            </div>
-            
-            <div class="contact-item">
-                <span class="contact-icon">🎓</span>
-                <span>AI/ML Training</span>
-            </div>
-        </div>
-        
-        <div class="colab-link">
-            <a href="https://colab.research.google.com/drive/15qgaalsULSfC4kTMLZ9BLEn_kCbZhcPz?usp=sharing" 
-               target="_blank">
-               🚀 View Training Notebook & Project Details
-            </a>
-        </div>
-    </div>
-    
-    <!-- Main Prediction Interface -->
-    <div class="main-container">
-        <div class="prediction-card">
-            <h1 class="card-title">🚗 Car Price AI</h1>
-            <p class="card-subtitle">Intelligent price prediction using advanced machine learning</p>
-            
-            <form action="/predict" method="POST">
-                <div class="form-group">
-                    <label for="company" class="form-label">🏢 Company ID</label>
-                    <input type="number" id="company" name="company" class="form-input" 
-                           placeholder="Enter company identifier" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="year" class="form-label">📅 Year of Manufacture</label>
-                    <input type="number" id="year" name="year" class="form-input" 
-                           placeholder="e.g., 2018" min="1990" max="2024" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="kms_driven" class="form-label">🛣️ Kilometers Driven</label>
-                    <input type="number" id="kms_driven" name="kms_driven" class="form-input" 
-                           placeholder="e.g., 45000" min="0" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="fuel_type" class="form-label">⛽ Fuel Type</label>
-                    <select id="fuel_type" name="fuel_type" class="form-select" required>
-                        <option value="">Select fuel type</option>
-                        <option value="0">🟢 Petrol</option>
-                        <option value="2">🔵 Diesel</option>
-                    </select>
-                </div>
-                
-                <button type="submit" class="submit-btn">
-                    <span>🎯 Predict Car Price</span>
-                </button>
-            </form>
-            
-            <!-- Prediction Result Display (Flask template) -->
-            <!-- {% if prediction %}
-            <div class="prediction-result">
-                <h3>💰 Predicted Market Value</h3>
-                <div class="price">{{ prediction }}</div>
-            </div>
-            {% endif %} -->
-        </div>
-    </div>
-    
-    <!-- Footer -->
-    <div class="footer">
-        <p>🚗 AI Car Price Predictor © 2024 | Crafted with ❤️ by Karanveer Singh</p>
-    </div>
-    
-    <script>
-        // Enhanced form interactions
-        document.addEventListener('DOMContentLoaded', function() {
-            const inputs = document.querySelectorAll('.form-input, .form-select');
-            
-            inputs.forEach(input => {
-                input.addEventListener('focus', function() {
-                    this.parentElement.style.transform = 'translateY(-2px)';
-                });
-                
-                input.addEventListener('blur', function() {
-                    this.parentElement.style.transform = 'translateY(0)';
-                });
-            });
-            
-            const submitBtn = document.querySelector('.submit-btn');
-            if (submitBtn) {
-                submitBtn.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-3px) scale(1.02)';
-                });
-                
-                submitBtn.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
-                });
-            }
-        });
-        
-        // Dynamic car generation
-        function createRandomCar() {
-            const car = document.createElement('div');
-            car.className = 'car';
-            
-            // Random colors for variety
-            const colors = [
-                'linear-gradient(135deg, #ff6b6b, #ee5a24)',
-                'linear-gradient(135deg, #74b9ff, #0984e3)',
-                'linear-gradient(135deg, #55a3ff, #003d82)',
-                'linear-gradient(135deg, #fd79a8, #e84393)',
-                'linear-gradient(135deg, #fdcb6e, #e17055)',
-                'linear-gradient(135deg, #00b894, #00a085)',
-                'linear-gradient(135deg, #a29bfe, #6c5ce7)'
-            ];
-            
-            car.style.background = colors[Math.floor(Math.random() * colors.length)];
-            car.style.animationDuration = (8 + Math.random() * 6) + 's';
-            car.style.bottom = (50 + Math.random() * 80) + 'px';
-            car.style.animationDelay = '-' + (Math.random() * 5) + 's';
-            
-            document.querySelector('.video-background').appendChild(car);
-            
-            // Remove car after animation
-            setTimeout(() => {
-                if (car.parentNode) {
-                    car.parentNode.removeChild(car);
-                }
-            }, 15000);
-        }
-        
-        // Add new cars periodically
-        setInterval(createRandomCar, 3000);
-        
-        // Simulate form submission for demo
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const company = document.getElementById('company').value;
-            const year = document.getElementById('year').value;
-            const kms = document.getElementById('kms_driven').value;
-            const fuel = document.getElementById('fuel_type').value;
-            
-            if (company && year && kms && fuel !== '') {
-                // Simulate prediction calculation
-                const basePriceByYear = Math.max(50000, (2024 - year) * -15000 + 800000);
-                const kmsPenalty = Math.max(0, (kms - 20000) * 0.5);
-                const fuelBonus = fuel === '2' ? 50000 : 0; // Diesel bonus
-                const companyBonus = company * 10000;
-                
-                const predictedPrice = Math.max(100000, basePriceByYear - kmsPenalty + fuelBonus + companyBonus);
-                
-                // Show result
-                showPredictionResult(predictedPrice);
-            }
-        });
-        
-        function showPredictionResult(price) {
-            const existingResult = document.querySelector('.prediction-result');
-            if (existingResult) {
-                existingResult.remove();
-            }
-            
-            const resultDiv = document.createElement('div');
-            resultDiv.className = 'prediction-result';
-            resultDiv.innerHTML = `
-                <h3>💰 Predicted Market Value</h3>
-                <div class="price">₹${price.toLocaleString('en-IN')}</div>
-            `;
-            
-            document.querySelector('.prediction-card form').appendChild(resultDiv);
-            
-            // Animate result appearance
-            resultDiv.style.opacity = '0';
-            resultDiv.style.transform = 'translateY(20px)';
-            
-            setTimeout(() => {
-                resultDiv.style.transition = 'all 0.5s ease';
-                resultDiv.style.opacity = '1';
-                resultDiv.style.transform = 'translateY(0)';
-            }, 100);
-        }
-    </script>
-</body>
-</html>
+       
